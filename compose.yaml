@@ -1,3 +1,4 @@
+name: sweety-assignment
 services:
   db:
     image: postgres:17-alpine
@@ -12,6 +13,23 @@ services:
       - ./server/init-test-db.sql:/docker-entrypoint-initdb.d/test-db.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sweety -d sweety"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    profiles: [app]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://sweety:sweety@db:5432/sweety
+      PORT: 4381
+      APP_TIME_ZONE: Asia/Kolkata
+    ports:
+      - "127.0.0.1:4381:4381"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4381/api/me').then(r => { if (r.status !== 401) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 2s
       timeout: 3s
       retries: 15

@@ -123,6 +123,7 @@ dialog label + label { margin-top: .9rem; }
   .topbar-inner, .dashboard { width: calc(100% - 2rem); }
   .report-grid { grid-template-columns: 1fr; }
   .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metrics small { display: block; }
   .hero { flex-direction: column; align-items: flex-start; }
   .slot-info { grid-template-columns: 1fr; gap: 0; font-size: .87rem; }
   .row-actions { width: auto; }

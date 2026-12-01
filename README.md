@@ -28,7 +28,16 @@ npm run client
 
 Open [http://localhost:5173](http://localhost:5173). Sign up or use `demo@sweety.example` with password `SweetyDemo123!`. The seed uses synthetic readings and can be rerun without duplicating a slot.
 
-To serve the compiled React app from Express, run `npm run build` followed by `npm run server` and open [http://localhost:3001](http://localhost:3001). For a deployed HTTPS instance, set `NODE_ENV=production` to enable secure cookies.
+To serve the compiled React app from Express, run `npm run build` followed by `npm run server` and open [http://localhost:4381](http://localhost:4381). For a deployed HTTPS instance, set `NODE_ENV=production` to enable secure cookies.
+
+### Run the app and database in Docker
+
+```sh
+docker compose --profile app up -d --build --wait
+docker compose exec app npm run db:seed
+```
+
+Open [http://localhost:4381](http://localhost:4381). This profile is for local HTTP use. Stop it with `docker compose --profile app down`.
 
 ## Tests
 
@@ -56,7 +65,7 @@ Reading inputs are `{ "date": "2026-10-15", "slot": 2, "value": 121 }`. Slots ar
 
 ## Screenshots
 
-[Dashboard](docs/dashboard.png) · [Add reading](docs/add-reading.png) · [Mobile dashboard](docs/mobile.png)
+[Login](docs/login.png) · [Dashboard](docs/dashboard.png) · [Add reading](docs/add-reading.png) · [Mobile dashboard](docs/mobile.png)
 
 ![Sweety dashboard with three reports and daily readings](docs/dashboard.png)
 
