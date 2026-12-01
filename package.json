@@ -1,0 +1,23 @@
+{
+  "name": "sweety-glucose-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "server": "node --env-file-if-exists=.env server/index.js",
+    "client": "vite",
+    "build": "vite build",
+    "db:migrate": "node --env-file-if-exists=.env server/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env server/seed.js",
+    "test": "node --env-file-if-exists=.env --test"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.2",
+    "express": "5.1.0",
+    "pg": "8.16.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": { "vite": "6.4.3" }
+}
